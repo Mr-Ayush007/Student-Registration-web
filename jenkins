@@ -34,7 +34,15 @@ pipeline {
                }
             }
         }
-
+     stage('Upload-to-S3') {
+           steps {
+                sh '''
+                    aws s3 cp backend/target/ \
+                      s3://jenkins-build-art/studentapp/${BUILD_NUMBER}/ \
+                      --recursive --exclude "*" --include "*.jar" --include "*.war"
+                '''
+            }
+        }
     
         stage('Deploy') {
             steps {
