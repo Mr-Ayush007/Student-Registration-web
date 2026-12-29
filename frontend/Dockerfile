@@ -1,21 +1,15 @@
-FROM node:24-alpine
-
-COPY . /opt/
-
+# Stage 1: Build Vite bundle
+FROM node:24-alpine AS build
 WORKDIR /opt
+COPY package*.json ./
+RUN npm ci
+COPY . .
+ENV VITE_API_URL=/api
+RUN npm run build
 
-RUN npm install && npm run build
-
-RUN apk update && apk add apache2
-
-# dist/index.html --> /var/www/html/
-
-RUN rm -f /var/www/localhost/htdocs/* 
-RUN cp -rf dist/* /var/www/localhost/htdocs/
-
+# Stage 2: Serve static files and proxy /api via Nginx
+FROM nginx:1.27-alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /opt/dist /usr/share/nginx/html
 EXPOSE 80
-
-CMD ["httpd", "-D", "FOREGROUND"]
-
-# ENTRYPOINT ["apachectl", "-D", "FOREGROUND"]
-
+CMD ["nginx", "-g", "daemon off;"]
