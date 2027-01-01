@@ -7,7 +7,7 @@ metadata:
 spec:
   containers:
     - name: frontend-app
-      image: ayushmalviya007/fron-app-img:latest
+      image: ayushmalviya007/student-reg-app-frontend-img:v1
       ports:
         - containerPort: 80
 ---
