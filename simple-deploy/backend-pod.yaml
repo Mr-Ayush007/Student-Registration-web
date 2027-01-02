@@ -7,7 +7,7 @@ metadata:
 spec:
   containers:
     - name: backend-app
-      image: ayushmalviya007/student-reg-app-backend-img:v1
+      image: ayushmalviya007/student-reg-app-backend-img:v2
       ports:
         - containerPort: 8080
 
